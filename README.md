@@ -1,34 +1,45 @@
-# Hi, I build small tools for AI coding agents and open-source maintainers.
+# Hi, I'm Ukyo.
 
-I am working on a practical toolkit for launching, auditing, and maintaining agent-ready open-source repositories.
+I build local-first security and workflow tools for AI coding agents.
 
-## Agent OSS Toolkit
-
-| Project | What it does |
-| --- | --- |
-| [agent-repo-kit](https://github.com/Uky0Yang/agent-repo-kit) | Scaffold launch-ready, AI-agent-friendly repositories with README, AGENTS.md, CI, tests, security/community files, and templates. |
-| [oss-launch-check](https://github.com/Uky0Yang/oss-launch-check) | Audit whether a repository is ready to launch as open source across docs, CI, tests, license, security, and community basics. |
-| [repo-context-card](https://github.com/Uky0Yang/repo-context-card) | Generate compact repository context cards so AI coding agents can understand a project faster. |
-| [agent-rules-lint](https://github.com/Uky0Yang/agent-rules-lint) | Lint AGENTS.md, CLAUDE.md, Cursor rules, and Copilot instructions before they confuse your coding agent. |
-| [awesome-ai-agents-zh](https://github.com/Uky0Yang/awesome-ai-agents-zh) | Chinese directory for AI Agents, MCP, AI DevTools, and production practices. |
+My open-source work focuses on a practical question: **how can developers let coding agents work with repositories without giving up safety, clarity, or maintainability?**
 
 ## Start Here
 
-If you are creating a new project:
+| Project | Use it when you need to | Try it |
+| --- | --- | --- |
+| **[repo-trust-scan](https://github.com/Uky0Yang/repo-trust-scan)** | Inspect an unfamiliar repository before opening it with Codex, Claude Code, Cursor, or Copilot | `uvx repo-trust-scan scan ./repo` |
+| **[agent-rules-lint](https://github.com/Uky0Yang/agent-rules-lint)** | Check AGENTS.md, CLAUDE.md, Cursor rules, and Copilot instructions for quality and safety issues | `uvx agent-rules-lint ./repo` |
 
-```bash
-agent-repo-kit create my-tool --template python-cli
-oss-launch-check my-tool
-repo-context-card my-tool --output my-tool/CONTEXT_CARD.md
-agent-rules-lint my-tool
-```
+[![repo-trust-scan on PyPI](https://img.shields.io/pypi/v/repo-trust-scan?label=repo-trust-scan)](https://pypi.org/project/repo-trust-scan/)
+[![agent-rules-lint on PyPI](https://img.shields.io/pypi/v/agent-rules-lint?label=agent-rules-lint)](https://pypi.org/project/agent-rules-lint/)
 
-## Principles
+Both flagship tools are dependency-free, safe for local and CI use, and published through PyPI Trusted Publishing.
 
-- Standard-library-first tools
-- No default network calls
-- No default model calls
-- CI-friendly output
-- Useful for humans and AI coding agents
+## Agent OSS Toolkit
 
-I am actively improving these projects with more templates, checks, and release workflows.
+The wider toolkit covers the repository lifecycle from creation to maintenance:
+
+| Stage | Project | What it does |
+| --- | --- | --- |
+| Create | [agent-repo-kit](https://github.com/Uky0Yang/agent-repo-kit) | Scaffold launch-ready, agent-friendly open-source repositories. |
+| Understand | [repo-context-card](https://github.com/Uky0Yang/repo-context-card) | Generate compact repository context cards for coding agents. |
+| Validate instructions | [agent-rules-lint](https://github.com/Uky0Yang/agent-rules-lint) | Lint repository-level agent instructions before they affect real work. |
+| Check trust | [repo-trust-scan](https://github.com/Uky0Yang/repo-trust-scan) | Detect risky execution surfaces, hooks, MCP configs, and trust-boundary issues. |
+| Diagnose MCP | [mcp-server-doctor](https://github.com/Uky0Yang/mcp-server-doctor) | Diagnose client configuration and stdio handshake failures for MCP servers. |
+| Prepare release | [oss-launch-check](https://github.com/Uky0Yang/oss-launch-check) | Audit open-source launch readiness across documentation, legal, CI, security, and packaging. |
+
+## Other Projects
+
+- [consulting-skills-lab](https://github.com/Uky0Yang/consulting-skills-lab) — production-ready Codex consulting skills with examples, evaluations, and release packages.
+- [awesome-ai-agents-zh](https://github.com/Uky0Yang/awesome-ai-agents-zh) — a curated Chinese directory of AI agents, MCP tools, and AI developer tooling.
+
+## Design Principles
+
+- Local-first and privacy-conscious
+- No model or network calls in default analysis paths
+- Deterministic output that works in CI
+- Clear findings with practical remediation
+- Useful to humans before it is clever for agents
+
+Based in London. Building in public, improving the toolkit through real repository use, and open to thoughtful issues and contributions.
