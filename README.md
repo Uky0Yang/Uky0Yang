@@ -9,12 +9,14 @@ My open-source work focuses on a practical question: **how can developers let co
 | Project | Use it when you need to | Try it |
 | --- | --- | --- |
 | **[repo-trust-scan](https://github.com/Uky0Yang/repo-trust-scan)** | Inspect an unfamiliar repository before opening it with Codex, Claude Code, Cursor, or Copilot | `uvx repo-trust-scan scan ./repo` |
+| **[mcp-server-doctor](https://github.com/Uky0Yang/mcp-server-doctor)** | Diagnose MCP client configuration, process startup, and stdio handshake failures | `uvx mcp-server-doctor check ./mcp.json` |
 | **[agent-rules-lint](https://github.com/Uky0Yang/agent-rules-lint)** | Check AGENTS.md, CLAUDE.md, Cursor rules, and Copilot instructions for quality and safety issues | `uvx agent-rules-lint ./repo` |
 
 [![repo-trust-scan on PyPI](https://img.shields.io/pypi/v/repo-trust-scan?label=repo-trust-scan)](https://pypi.org/project/repo-trust-scan/)
+[![mcp-server-doctor on PyPI](https://img.shields.io/pypi/v/mcp-server-doctor?label=mcp-server-doctor)](https://pypi.org/project/mcp-server-doctor/)
 [![agent-rules-lint on PyPI](https://img.shields.io/pypi/v/agent-rules-lint?label=agent-rules-lint)](https://pypi.org/project/agent-rules-lint/)
 
-Both flagship tools are dependency-free, safe for local and CI use, and published through PyPI Trusted Publishing.
+All three core tools are dependency-free, safe for local and CI use, and published through PyPI Trusted Publishing.
 
 ## Agent OSS Toolkit
 
