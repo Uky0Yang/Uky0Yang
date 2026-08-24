@@ -40,6 +40,7 @@ The wider toolkit covers the repository lifecycle from creation to maintenance:
 | Validate instructions | [agent-rules-lint](https://github.com/Uky0Yang/agent-rules-lint) | Lint repository-level agent instructions before they affect real work. |
 | Check trust | [repo-trust-scan](https://github.com/Uky0Yang/repo-trust-scan) | Detect risky execution surfaces, hooks, MCP configs, and trust-boundary issues. |
 | Diagnose MCP | [mcp-server-doctor](https://github.com/Uky0Yang/mcp-server-doctor) | Diagnose client configuration and stdio handshake failures for MCP servers. |
+| Validate MCP Apps | [mcp-app-check](https://github.com/Uky0Yang/mcp-app-check) | Statically check MCP Apps readiness and common security issues without running target code. |
 | Prepare release | [oss-launch-check](https://github.com/Uky0Yang/oss-launch-check) | Audit open-source launch readiness across documentation, legal, CI, security, and packaging. |
 
 ## Other Projects
