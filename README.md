@@ -9,9 +9,13 @@ My open-source work focuses on a practical question: **how can developers let co
 **[repo-agent-bench](https://github.com/Uky0Yang/repo-agent-bench)** runs the same coding task across vanilla agents, `AGENTS.md`, Agent Skills, MCP setups, or custom commands in disposable git worktrees. Deterministic checks—not agent claims—decide the result, with reviewable pass-rate, time, churn, token, and diff evidence.
 
 ```bash
-python -m pip install git+https://github.com/Uky0Yang/repo-agent-bench.git
+git clone https://github.com/Uky0Yang/repo-agent-bench.git
+cd repo-agent-bench
+python -m pip install -e .
 repo-agent-bench run examples/demo/benchmark.yml --output .repo-agent-bench/demo
 ```
+
+Open `.repo-agent-bench/demo/summary.html` to inspect the report. The bundled demo uses a deterministic fake agent and requires no API key. Its vanilla trials intentionally fail, so exit code `1` is expected after the reports are written.
 
 ## Start Here
 
