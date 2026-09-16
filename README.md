@@ -4,24 +4,10 @@ I build local-first security and workflow tools for AI coding agents.
 
 My open-source work focuses on a practical question: **how can developers let coding agents work with repositories without giving up safety, clarity, or maintainability?**
 
-## Featured: Measure the workflow, not the hype
-
-**[repo-agent-bench](https://github.com/Uky0Yang/repo-agent-bench)** runs the same coding task across vanilla agents, `AGENTS.md`, Agent Skills, MCP setups, or custom commands in disposable git worktrees. Deterministic checks—not agent claims—decide the result, with reviewable pass-rate, time, churn, token, and diff evidence.
-
-```bash
-git clone https://github.com/Uky0Yang/repo-agent-bench.git
-cd repo-agent-bench
-python -m pip install -e .
-repo-agent-bench run examples/demo/benchmark.yml --output .repo-agent-bench/demo
-```
-
-Open `.repo-agent-bench/demo/summary.html` to inspect the report. The bundled demo uses a deterministic fake agent and requires no API key. Its vanilla trials intentionally fail, so exit code `1` is expected after the reports are written.
-
-## Start Here
+## Start with one of these three tools
 
 | Project | Use it when you need to | Try it |
 | --- | --- | --- |
-| **[repo-agent-bench](https://github.com/Uky0Yang/repo-agent-bench)** | Compare coding-agent workflows on your own repository with isolated trials and deterministic checks | `pip install git+https://github.com/Uky0Yang/repo-agent-bench.git` |
 | **[repo-trust-scan](https://github.com/Uky0Yang/repo-trust-scan)** | Inspect an unfamiliar repository before opening it with Codex, Claude Code, Cursor, or Copilot | `uvx repo-trust-scan scan ./repo` |
 | **[mcp-server-doctor](https://github.com/Uky0Yang/mcp-server-doctor)** | Diagnose MCP client configuration, process startup, and stdio handshake failures | `uvx mcp-server-doctor check ./mcp.json` |
 | **[agent-rules-lint](https://github.com/Uky0Yang/agent-rules-lint)** | Check AGENTS.md, CLAUDE.md, Cursor rules, and Copilot instructions for quality and safety issues | `uvx agent-rules-lint ./repo` |
@@ -30,7 +16,9 @@ Open `.repo-agent-bench/demo/summary.html` to inspect the report. The bundled de
 [![mcp-server-doctor on PyPI](https://img.shields.io/pypi/v/mcp-server-doctor?label=mcp-server-doctor)](https://pypi.org/project/mcp-server-doctor/)
 [![agent-rules-lint on PyPI](https://img.shields.io/pypi/v/agent-rules-lint?label=agent-rules-lint)](https://pypi.org/project/agent-rules-lint/)
 
-All three core tools are dependency-free, safe for local and CI use, and published through PyPI Trusted Publishing.
+These three CLIs have no runtime Python dependencies and use PyPI Trusted Publishing. Static checks do not execute target code. MCP process probes are opt-in and should only be used with servers you trust. No scanner can certify that a repository is safe.
+
+For CI integration, start with the [repo-trust-scan Action](https://github.com/marketplace/actions/repo-trust-scan) or [mcp-server-doctor Action](https://github.com/marketplace/actions/mcp-server-doctor). Both repositories explain the checks and their limits.
 
 ## Agent OSS Toolkit
 
@@ -49,7 +37,7 @@ The wider toolkit covers the repository lifecycle from creation to maintenance:
 
 ## Other Projects
 
-- [consulting-skills-lab](https://github.com/Uky0Yang/consulting-skills-lab) — production-ready Codex consulting skills with examples, evaluations, and release packages.
+- [consulting-skills-lab](https://github.com/Uky0Yang/consulting-skills-lab) — portable consulting skills with illustrative examples, evaluation cases, and release packages.
 - [awesome-ai-agents-zh](https://github.com/Uky0Yang/awesome-ai-agents-zh) — a curated Chinese directory of AI agents, MCP tools, and AI developer tooling.
 
 ## Design Principles
